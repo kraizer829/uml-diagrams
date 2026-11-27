@@ -1,0 +1,25 @@
+digraph G {
+  graph [label="Object діаграма: еволюція за теорією Дарвіна (знімок стану популяції березового пʼядуна)", labelloc=t, fontsize=15, fontname="DejaVu Sans Bold", rankdir=TB, nodesep=0.6, ranksep=0.9];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=10.5];
+  edge [fontname="DejaVu Sans", fontsize=9.5, dir=none];
+  sp [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFFBEA"><tr><td><u><b>березовийПʼядун : Вид</b></u></td></tr><hr/><tr><td align="left">латинськаНазва = "Biston betularia"<br align="left"/>рід = "Biston"<br align="left"/></td></tr></table>>];
+  env [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EFFFEA"><tr><td><u><b>промисловийЛіс : Середовище</b></u></td></tr><hr/><tr><td align="left">період = "Англія, 1850–1900"<br align="left"/>колірКори = "темний (сажа)"<br align="left"/>хижаки = ["птахи"]<br align="left"/></td></tr></table>>];
+  sel [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FCEBEB"><tr><td><u><b>природнийДобір : ПрироднийДобір</b></u></td></tr><hr/><tr><td align="left">фактор = "маскування від птахів"<br align="left"/>перевага = "темне забарвлення"<br align="left"/></td></tr></table>>];
+  p1 [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EAF2FF"><tr><td><u><b>популяція1850 : Популяція</b></u></td></tr><hr/><tr><td align="left">рік = 1850<br align="left"/>частка_carbonaria = 0.02<br align="left"/>чисельність = 10000<br align="left"/></td></tr></table>>];
+  p2 [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EAF2FF"><tr><td><u><b>популяція1900 : Популяція</b></u></td></tr><hr/><tr><td align="left">рік = 1900<br align="left"/>частка_carbonaria = 0.95<br align="left"/>чисельність = 9500<br align="left"/></td></tr></table>>];
+  o1 [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td><u><b>особина_A : Організм</b></u></td></tr><hr/><tr><td align="left">забарвлення = "світле (typica)"<br align="left"/>пристосованість = 0.3<br align="left"/>вижив = false<br align="left"/></td></tr></table>>];
+  o2 [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td><u><b>особина_B : Організм</b></u></td></tr><hr/><tr><td align="left">забарвлення = "темне (carbonaria)"<br align="left"/>пристосованість = 0.9<br align="left"/>вижив = true<br align="left"/></td></tr></table>>];
+  o3 [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td><u><b>нащадок_B1 : Організм</b></u></td></tr><hr/><tr><td align="left">забарвлення = "темне (carbonaria)"<br align="left"/>пристосованість = 0.9<br align="left"/>покоління = 2<br align="left"/></td></tr></table>>];
+  g [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4"><tr><td><u><b>мутація_cortex : Мутація</b></u></td></tr><hr/><tr><td align="left">ген = "cortex"<br align="left"/>ефект = "меланізм"<br align="left"/>спадкова = true<br align="left"/></td></tr></table>>];
+  sp -> p1 [label="належить"]; sp -> p2 [label="належить"];
+  p1 -> o1 [label="містить"]; p1 -> o2 [label="містить"];
+  o2 -> g [label="має"];
+  o2 -> o3 [label="розмноження\n(спадковість)", dir=forward, arrowhead=vee];
+  p2 -> o3 [label="містить"];
+  env -> sel [label="визначає"];
+  sel -> o1 [label="елімінує", dir=forward, arrowhead=vee, style=dashed];
+  sel -> o2 [label="зберігає", dir=forward, arrowhead=vee, style=dashed];
+  p1 -> p2 [label="еволюціонує в\n(50 років, ~50 поколінь)", dir=forward, arrowhead=vee, penwidth=2];
+  {rank=same; p1; p2}
+  {rank=same; env; sp}
+}

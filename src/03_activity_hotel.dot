@@ -1,0 +1,43 @@
+digraph G {
+  graph [label="Activity діаграма: взаємодія менеджера готельного комплексу з базою даних", labelloc=t, fontsize=16, fontname="DejaVu Sans Bold", rankdir=TB, newrank=true, nodesep=0.5];
+  node [fontname="DejaVu Sans", fontsize=11, shape=box, style="rounded,filled", fillcolor="#FFFBEA"];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  subgraph cluster_m { label="Менеджер готелю"; fontname="DejaVu Sans Bold"; style=filled; fillcolor="#F4F8FF";
+    start [shape=circle, label="", width=0.3, style=filled, fillcolor=black];
+    a1 [label="Отримати звернення гостя"];
+    a2 [label="Запит на бронювання\n(дати, тип номера)"];
+    a4 [label="Створити бронювання"];
+    a6 [label="Отримати підтвердження\nбронювання"];
+    alt [label="Запропонувати інші\nдати / номер"];
+    a7 [label="Запит на заселення\n(номер броні, паспорт)"];
+    a9 [label="Заселення: видати ключ"];
+    a10 [label="Отримати підтвердження\nзаселення"];
+    a11 [label="Запит на виселення"];
+    a13 [label="Виселення: прийняти ключ,\nрозрахунок"];
+    a14 [label="Отримати підтвердження\nвиселення"];
+    stop [shape=doublecircle, label="", width=0.2, style=filled, fillcolor=black];
+    d0 [shape=diamond, label="Є вільні\nномери?", fillcolor="#FCEBEB"];
+    d1 [shape=diamond, label="Гість\nприбув?", fillcolor="#FCEBEB"];
+    d2 [shape=diamond, label="Оплачено\nповністю?", fillcolor="#FCEBEB"];
+    pay [label="Прийняти доплату"];
+  }
+  subgraph cluster_db { label="База даних готелю"; fontname="DejaVu Sans Bold"; style=filled; fillcolor="#F2FFF0";
+    b1 [label="Перевірити наявність\nномерів (SELECT)", fillcolor="#EFFFEA"];
+    b2 [label="INSERT бронювання\nстатус = «Підтверджено»", fillcolor="#EFFFEA"];
+    b3 [label="UPDATE бронювання\nстатус = «Заселено»,\nномер = «Зайнятий»", fillcolor="#EFFFEA"];
+    b4 [label="UPDATE бронювання\nстатус = «Виселено»,\nномер = «Вільний»", fillcolor="#EFFFEA"];
+    b5 [label="Анулювати бронювання", fillcolor="#EFFFEA"];
+  }
+  start -> a1 -> a2 -> b1 -> d0;
+  d0 -> a4 [label="так"];
+  d0 -> alt [label="ні"];
+  alt -> a2;
+  a4 -> b2 -> a6 -> d1;
+  d1 -> a7 [label="так"];
+  d1 -> b5 [label="ні (no-show)"];
+  b5 -> stop;
+  a7 -> b3 -> a9 -> a10 -> a11 -> d2;
+  d2 -> pay [label="ні"]; pay -> a13;
+  d2 -> a13 [label="так"];
+  a13 -> b4 -> a14 -> stop;
+}

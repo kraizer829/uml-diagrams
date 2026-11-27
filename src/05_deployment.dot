@@ -1,0 +1,24 @@
+digraph G {
+  graph [label="Deployment діаграма: клієнт — сервер — база даних", labelloc=t, fontsize=16, fontname="DejaVu Sans Bold", rankdir=LR, nodesep=0.8, ranksep=1.2, compound=true];
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  subgraph cluster_client { label=<<b>«device»<br/>Клієнт (локальний комп'ютер)</b><br/>OS: Windows 11>; style="filled"; fillcolor="#EAF2FF"; penwidth=2;
+    subgraph cluster_browser { label="«execution environment»\nВеб-браузер (Chrome)"; style=filled; fillcolor="#F7FAFF";
+      ui [shape=component, label="«artifact»\nfrontend.js (SPA)", style=filled, fillcolor=white];
+    }
+  }
+  subgraph cluster_srv { label=<<b>«device»<br/>Сервер застосунків</b><br/>Ubuntu 24.04, 4 vCPU>; style="filled"; fillcolor="#FFFBEA"; penwidth=2;
+    subgraph cluster_docker { label="«execution environment»\nDocker Engine"; style=filled; fillcolor="#FFFDF3";
+      nginx [shape=component, label="«artifact»\nnginx (reverse proxy)", style=filled, fillcolor=white];
+      api [shape=component, label="«artifact»\napp.jar / api.py\n(REST API)", style=filled, fillcolor=white];
+    }
+  }
+  subgraph cluster_db { label=<<b>«device»<br/>Сервер бази даних</b><br/>Ubuntu 24.04, SSD RAID>; style="filled"; fillcolor="#EFFFEA"; penwidth=2;
+    subgraph cluster_pg { label="«execution environment»\nPostgreSQL 16"; style=filled; fillcolor="#F7FFF5";
+      db [shape=cylinder, label="«database»\nshop_db", style=filled, fillcolor=white];
+    }
+  }
+  ui -> nginx [label="HTTPS :443", dir=both, ltail=cluster_client];
+  nginx -> api [label="HTTP :8080"];
+  api -> db [label="TCP/IP :5432\n(JDBC / psycopg)", dir=both, lhead=cluster_db];
+}

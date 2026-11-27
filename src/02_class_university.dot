@@ -1,0 +1,41 @@
+digraph G {
+  graph [label="Class діаграма: студент, викладач, дисципліна, проходження дисциплін", labelloc=t, fontsize=16, fontname="DejaVu Sans Bold", rankdir=BT, nodesep=0.8, ranksep=1.0];
+  node [shape=plain, fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  Person [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FFFBEA">
+   <tr><td><i>«abstract»</i><br/><b>Особа</b></td></tr><hr/>
+   <tr><td align="left">- id: int<br align="left"/>- прізвище: string<br align="left"/>- імʼя: string<br align="left"/>- email: string<br align="left"/></td></tr><hr/>
+   <tr><td align="left">+ getПовнеІмʼя(): string<br align="left"/></td></tr></table>>];
+  Student [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EAF2FF">
+   <tr><td><b>Студент</b></td></tr><hr/>
+   <tr><td align="left">- номерЗаліковки: string<br align="left"/>- група: string<br align="left"/>- курс: int<br align="left"/></td></tr><hr/>
+   <tr><td align="left">+ записатисьНаДисципліну(d: Дисципліна): ПроходженняДисципліни<br align="left"/>+ отриматиСереднійБал(): float<br align="left"/></td></tr></table>>];
+  Teacher [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EAF2FF">
+   <tr><td><b>Викладач</b></td></tr><hr/>
+   <tr><td align="left">- посада: string<br align="left"/>- науковийСтупінь: string<br align="left"/>- кафедра: string<br align="left"/></td></tr><hr/>
+   <tr><td align="left">+ виставитиОцінку(p: ПроходженняДисципліни, бал: int): void<br align="left"/>+ getДисципліни(): List&lt;Дисципліна&gt;<br align="left"/></td></tr></table>>];
+  Discipline [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#EFFFEA">
+   <tr><td><b>Дисципліна</b></td></tr><hr/>
+   <tr><td align="left">- код: string<br align="left"/>- назва: string<br align="left"/>- кредитиECTS: float<br align="left"/>- семестр: int<br align="left"/>- формаКонтролю: ФормаКонтролю<br align="left"/></td></tr><hr/>
+   <tr><td align="left">+ getСтудентів(): List&lt;Студент&gt;<br align="left"/></td></tr></table>>];
+  Enroll [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4" bgcolor="#FCEBEB">
+   <tr><td><b>ПроходженняДисципліни</b></td></tr><hr/>
+   <tr><td align="left">- id: int<br align="left"/>- навчальнийРік: string<br align="left"/>- бал: int [0..100]<br align="left"/>- статус: СтатусПроходження<br align="left"/>- датаОцінювання: Date<br align="left"/></td></tr><hr/>
+   <tr><td align="left">+ getОцінкаECTS(): char<br align="left"/>+ зараховано(): bool<br align="left"/></td></tr></table>>];
+  E1 [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+   <tr><td><i>«enumeration»</i><br/><b>СтатусПроходження</b></td></tr><hr/>
+   <tr><td align="left">ЗАПИСАНИЙ<br align="left"/>ПРОХОДИТЬ<br align="left"/>ЗАРАХОВАНО<br align="left"/>НЕ_ЗАРАХОВАНО<br align="left"/></td></tr></table>>];
+  E2 [label=<<table border="1" cellborder="0" cellspacing="0" cellpadding="4">
+   <tr><td><i>«enumeration»</i><br/><b>ФормаКонтролю</b></td></tr><hr/>
+   <tr><td align="left">ЕКЗАМЕН<br align="left"/>ЗАЛІК<br align="left"/></td></tr></table>>];
+
+  Student -> Person [arrowhead=onormal];
+  Teacher -> Person [arrowhead=onormal];
+  Teacher -> Discipline [arrowhead=vee, label="  викладає  ", taillabel="1..*", headlabel="0..*"];
+  Student -> Enroll [dir=none, label="  проходить  ", taillabel="1", headlabel="0..*"];
+  Enroll -> Discipline [dir=none, label="  стосується  ", taillabel="0..*", headlabel="1"];
+  Enroll -> Teacher [arrowhead=vee, style=dashed, label="  оцінює\n(залежність)  "];
+  Enroll -> E1 [arrowhead=vee, style=dashed];
+  Discipline -> E2 [arrowhead=vee, style=dashed];
+  {rank=same; Student; Teacher}
+}
